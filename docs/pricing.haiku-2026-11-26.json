@@ -1,0 +1,33 @@
+{
+  "currency": "USD",
+  "effective_date": "2026-11-26",
+  "source": "Historical benchmark estimates for US Bedrock inference on 2026-11-26. https://aws.amazon.com/bedrock/pricing/",
+  "models": {
+    "us.anthropic.claude-haiku-5-5": {
+      "input": 0.11,
+      "output": 0.55,
+      "cache_read": 0.011,
+      "cache_write": 0.1375,
+      "long_context": {
+        "above_context_tokens": 100000,
+        "input": 0.55,
+        "output": 2.75,
+        "cache_read": 0.055,
+        "cache_write": 0.6875
+      }
+    },
+    "us.openai.gpt-6.2-sol": {
+      "input": 2.2,
+      "output": 11,
+      "cache_read": 0.11,
+      "cache_write": 2.75,
+      "long_context": {
+        "above_context_tokens": 272000,
+        "input": 4.4,
+        "output": 16.5,
+        "cache_read": 0.22,
+        "cache_write": 5.5
+      }
+    }
+  }
+}

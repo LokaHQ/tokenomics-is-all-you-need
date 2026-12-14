@@ -1,0 +1,7 @@
+{
+  "instructions": "Write a short memo comparing the payment deadlines. Cite both documents and flag any inconsistency.",
+  "sources": [
+    {"name": "term-sheet.txt", "text": "The buyer must pay each invoice within 30 days of receipt."},
+    {"name": "draft-agreement.txt", "text": "The buyer must pay each invoice within 45 days of receipt."}
+  ]
+}

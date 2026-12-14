@@ -1,0 +1,32 @@
+{
+  "currency": "USD",
+  "effective_date": "YYYY-MM-DD",
+  "source": "REPLACE_WITH_PRICING_SOURCE_URL_OR_RATE_CARD_ID",
+  "models": {
+    "REPLACE_WITH_SONNET_5_5_BEDROCK_ID": {
+      "input": "REPLACE_WITH_USD_PER_1M_TOKENS",
+      "output": "REPLACE_WITH_USD_PER_1M_TOKENS",
+      "cache_read": "REPLACE_WITH_USD_PER_1M_TOKENS",
+      "cache_write": "REPLACE_WITH_USD_PER_1M_TOKENS"
+    },
+    "REPLACE_WITH_HAIKU_5_5_BEDROCK_ID": {
+      "input": "REPLACE_WITH_USD_PER_1M_TOKENS",
+      "output": "REPLACE_WITH_USD_PER_1M_TOKENS",
+      "cache_read": "REPLACE_WITH_USD_PER_1M_TOKENS",
+      "cache_write": "REPLACE_WITH_USD_PER_1M_TOKENS",
+      "long_context": {
+        "above_context_tokens": 100000,
+        "input": "REPLACE_WITH_USD_PER_1M_TOKENS",
+        "output": "REPLACE_WITH_USD_PER_1M_TOKENS",
+        "cache_read": "REPLACE_WITH_USD_PER_1M_TOKENS",
+        "cache_write": "REPLACE_WITH_USD_PER_1M_TOKENS"
+      }
+    },
+    "REPLACE_WITH_GPT_6_2_SOL_BEDROCK_ID": {
+      "input": "REPLACE_WITH_USD_PER_1M_TOKENS",
+      "output": "REPLACE_WITH_USD_PER_1M_TOKENS",
+      "cache_read": "REPLACE_WITH_USD_PER_1M_TOKENS",
+      "cache_write": "REPLACE_WITH_USD_PER_1M_TOKENS"
+    }
+  }
+}

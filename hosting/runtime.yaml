@@ -1,0 +1,78 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Single-call H5 on Amazon Bedrock AgentCore Runtime
+Parameters:
+  ImageTag:
+    Type: String
+    AllowedPattern: '[a-z0-9][a-z0-9.-]{0,127}'
+Resources:
+  ExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: bedrock-agentcore.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: {Ref: 'AWS::AccountId'}
+              ArnLike:
+                aws:SourceArn:
+                  Fn::Sub: 'arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:${AWS::AccountId}:*'
+      Policies:
+        - PolicyName: H5Runtime
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action: ['ecr:BatchGetImage', 'ecr:GetDownloadUrlForLayer', 'ecr:BatchCheckLayerAvailability']
+                Resource:
+                  Fn::Sub: 'arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/tokenomics-h5'
+              - Effect: Allow
+                Action: ['bedrock:InvokeModel', 'bedrock:InvokeModelWithResponseStream']
+                Resource:
+                  - Fn::Sub: 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.anthropic.claude-haiku-5-5'
+                  - Fn::Sub: 'arn:${AWS::Partition}:bedrock:us-*::foundation-model/anthropic.claude-haiku-5-5'
+              - Effect: Allow
+                Action: ['logs:DescribeLogGroups']
+                Resource:
+                  Fn::Sub: 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:*'
+              - Effect: Allow
+                Action: ['logs:CreateLogGroup', 'logs:DescribeLogStreams', 'logs:CreateLogStream', 'logs:PutLogEvents']
+                Resource:
+                  Fn::Sub: 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/bedrock-agentcore/runtimes/tokenomics_h5-*'
+              - Effect: Allow
+                Action: cloudwatch:PutMetricData
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    cloudwatch:namespace: bedrock-agentcore
+              - Effect: Allow
+                Action: bedrock-agentcore:GetWorkloadAccessToken
+                Resource:
+                  - Fn::Sub: 'arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:${AWS::AccountId}:workload-identity-directory/default'
+                  - Fn::Sub: 'arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:${AWS::AccountId}:workload-identity-directory/default/workload-identity/tokenomics_h5-*'
+  Runtime:
+    Type: AWS::BedrockAgentCore::Runtime
+    Properties:
+      AgentRuntimeName: tokenomics_h5
+      EnvironmentVariables:
+        H5_REGION: {Ref: 'AWS::Region'}
+      AgentRuntimeArtifact:
+        ContainerConfiguration:
+          ContainerUri:
+            Fn::Sub: '${AWS::AccountId}.dkr.ecr.${AWS::Region}.${AWS::URLSuffix}/tokenomics-h5:${ImageTag}'
+      NetworkConfiguration:
+        NetworkMode: PUBLIC
+      RoleArn:
+        Fn::GetAtt: [ExecutionRole, Arn]
+      ProtocolConfiguration: HTTP
+Outputs:
+  RuntimeArn:
+    Value:
+      Fn::GetAtt: [Runtime, AgentRuntimeArn]

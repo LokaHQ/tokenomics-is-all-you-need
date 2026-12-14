@@ -1,0 +1,35 @@
+# Python bytecode and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+/.eggs/
+/build/
+/dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+/.venv/
+/env/
+/venv/
+
+# Tests, tooling, and notebooks
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# Local environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Benchmark run artifacts
+/results/
+/docs/results/*.zip
+/*results*.zip

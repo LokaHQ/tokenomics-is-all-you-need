@@ -1,0 +1,17 @@
+**
+!pyproject.toml
+!uv.lock
+!hosting/__init__.py
+!hosting/app.py
+!evaluation/__init__.py
+!evaluation/agent_records.py
+!evaluation/telemetry.py
+!sandbox/__init__.py
+!sandbox/sandbox.py
+!harnesses/harness-4/run.py
+!harnesses/harness-4/tools.py
+!harnesses/harness-4/skills/LICENSE
+!harnesses/harness-4/skills/docx/scripts/validate.py
+!harnesses/harness-5/run.py
+!harnesses/harness-5/evidence.py
+!harnesses/harness-5/system_prompt.md
