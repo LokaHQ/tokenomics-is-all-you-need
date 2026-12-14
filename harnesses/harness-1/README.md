@@ -76,8 +76,7 @@ container has no network access and discards scratch files when the run ends.
 
 Use the [repository evaluator](../../evaluation/run_eval.py) with the printed run ID.
 Set `RUN_ID` to that ID and `BEDROCK_JUDGE_MODEL_ID` to a model you can invoke.
-The judge evaluates one criterion at a time. A task earns an all-pass score of
-`1.0` only if every criterion passes. The evaluator writes `scores.json` for a
+The judge evaluates one criterion at a time. The evaluator writes `scores.json` for a
 single judge and preserves per-judge files by model and settings. Runs with
 infrastructure or grading errors have a null score and
 `comparison_eligible: false`. Missing work in a completed run scores zero.
@@ -88,7 +87,6 @@ uv run --locked python -m evaluation.run_eval \
 ```
 
 Use `--judges "$JUDGE_A" "$JUDGE_B"` for a Bedrock dual-judge run. The evaluator
-writes `scores_dual.json` with the mean criterion pass rate and mean all-pass
-score. Compare runs using the same judge identities, settings, and execution
+writes `scores_dual.json` with the mean criterion pass rate. Compare runs using the same judge identities, settings, and execution
 budgets. The `bedrock-dual` profile identifies this evaluator's configured
 pair separately from Harvey LAB's published judge profile.

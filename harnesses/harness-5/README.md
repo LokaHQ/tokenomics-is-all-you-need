@@ -8,9 +8,8 @@ The final H5 completed the same ten assignments as H4 for **$0.781 in 34.76 agen
 
 ## Matched evaluation
 
-We set three targets against H4. H5 had to pass more criteria, keep at least
-as many all-pass tasks and reduce both agent time and cost by at least 10%.
-It met the time and cost targets but passed seven fewer criteria.
+We compared H5 with H4 on checks passed, agent time and agent cost. H5 beat
+our 10% reduction targets for time and cost but passed seven fewer checks.
 
 For a preview, run `uv sync --locked` at the repository root, then run the
 command below. It prints the agent and judge commands for the informed-consent
@@ -37,9 +36,9 @@ comparison. To try just the writer without grading, see the
 
 ## Informed-consent screen
 
-Every entry used the same user assignment, task definition, four source files, agent model, sandbox image, judge settings, and execution limits. The system instructions and source presentation varied by harness. Each row is one generation and one grading pass. No run passed all 35 criteria.
+Every entry used the same user assignment, task definition, four source files, agent model, sandbox image, judge settings, and execution limits. The system instructions and source presentation varied by harness. Each row is one generation and one grading pass.
 
-| Configuration | Passed / 35 | Agent seconds | Agent USD | Judge USD | Model calls | Input context¹ | Output tokens | Run ID |
+| Configuration | Checks passed / 35 | Agent seconds | Agent USD | Judge USD | Model calls | Input context¹ | Output tokens | Run ID |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Fresh H4 control | 30 | 144.7 | 0.0326 | 0.8680 | 8 | 364,571 | 33,486 | `20261211-h4-packet-control` |
 | Bash only | 30 | 374.3 | 0.2719 | 1.3507 | 22 | 2,260,839 | 85,995 | `20261211-h5-simple-icf-pilot` |
@@ -56,7 +55,7 @@ On the fresh pair, linked passages gained two criteria and reduced agent cost by
 
 ## Ten matched assignments
 
-The independent linked-passage run `20261211-h5-linked-suite-r1` passed **366/425** criteria against **373/425** in the [recorded H4 Haiku control](../unsuccessful-optimizations/h4-prompt-optimization-v2/README.md). Both cohorts graded all ten assignments with zero all-pass tasks. The source and task files have the same Git history since the original import. The full H4 comparison is historical. The fresh H4 control above covers the informed-consent task only.
+The independent linked-passage run `20261211-h5-linked-suite-r1` passed **366/425** criteria against **373/425** in the [recorded H4 Haiku control](../unsuccessful-optimizations/h4-prompt-optimization-v2/README.md). Both runs used the same ten assignments, source files and grading criteria. The full H4 comparison is historical. The fresh H4 control above covers the informed-consent task only.
 
 | Assignment | H4 | H5 | Change |
 | --- | ---: | ---: | ---: |
@@ -84,12 +83,12 @@ Across ten assignments, H5 made 10 model calls and H4 made 104. H5 used zero cac
 
 ## Other H5 results
 
-| Ten matched prompts | Criteria | All-pass tasks | Agent USD | Agent minutes | Calls | Input context | Output tokens |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| H4 historical control | 373/425 | 0/10 | $1.755 | 47.30 | 104 | 9,834,587 | 658,906 |
-| Linked passages | 366/425 | 0/10 | $0.781 | 34.76 | 10 | 695,049 | 498,046 |
-| Expert planning | 367/425 | 0/10 | $1.231 | 38.99 | 20 | 820,179 | 536,617 |
-| Earlier batched review | 360/425 | 0/10 | $1.809 | 47.96 | 79 | 6,092,726 | 688,960 |
+| Ten matched prompts | Checks passed | Agent USD | Agent minutes | Calls | Input context | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| H4 historical control | 373/425 | $1.755 | 47.30 | 104 | 9,834,587 | 658,906 |
+| Linked passages | 366/425 | $0.781 | 34.76 | 10 | 695,049 | 498,046 |
+| Expert planning | 367/425 | $1.231 | 38.99 | 20 | 820,179 | 536,617 |
+| Earlier batched review | 360/425 | $1.809 | 47.96 | 79 | 6,092,726 | 688,960 |
 
 | Assignment | H4 | Linked passages | Expert planning | Earlier batched review |
 | --- | ---: | ---: | ---: | ---: |

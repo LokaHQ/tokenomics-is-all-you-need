@@ -120,11 +120,10 @@ uv run --locked python -m evaluation.summarize \
   --output results/suites/harness-1/SUITE_ID/summary.json
 ```
 
-The summary reports eligible task all-pass and criterion pass rates, aggregate
-tokens and wall-clock time, agent and judge cost separately, and agent cost per
-all-pass task and passed criterion. Cost per all-pass task is null if no task
-passes. It lists missing/duplicate tasks and failure counts; `comparison_ready`
-requires exactly one eligible run for every imported task and fixed settings.
+Compare checks passed out of all eligible checks, token usage, wall-clock time,
+separate agent and judge costs, and agent cost per passed check. The summary
+lists missing or duplicate tasks and failure counts.
+`comparison_ready` requires exactly one eligible run for every imported task and fixed settings.
 
 To compare two harnesses, use their runner names for `run_suite` and their
 result IDs for `summarize`. Match the task set, judge, execution budgets,

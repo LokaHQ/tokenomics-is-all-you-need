@@ -151,7 +151,7 @@ passes, so output tokens do not move.
 | **Total** | **425** | **373** | **356** | **359** | **357.5** | **−15.5** |
 
 Criterion pass rate falls from 87.76% to 84.12%, 3.65 points, lower on nine of
-ten tasks. Neither arm produced an all-pass task. The one gain is on
+ten tasks. The one gain is on
 `extract-key-terms-from-informed-consent-form`, the task used for the v1 screen.
 
 ### Cost

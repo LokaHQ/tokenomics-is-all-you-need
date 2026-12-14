@@ -14,7 +14,7 @@ and routing, tool design, and deterministic processing.
 | [`tasks/`](tasks/README.md) | Ten imported Harvey LAB tasks with instructions, source documents, and grading rubrics. The task README records provenance and licensing. |
 | [`harnesses/harness-1/`](harnesses/harness-1/README.md) | Strands Agents SDK baseline, system prompt, and Harvey DOCX, XLSX, and PPTX runtime skills. |
 | [`sandbox/`](sandbox/README.md) | Shared Docker execution and document handling. Agent tools run offline with read-only task inputs. |
-| [`evaluation/`](evaluation/run_eval.py) | Grades deliverables against individual criteria with one or two Bedrock judges and records all-pass scores. |
+| [`evaluation/`](evaluation/run_eval.py) | Grades deliverables against individual criteria with one or two Bedrock judges and records the result of each check. |
 | [`tests/`](tests/) | Offline regression tests. Docker tests use the pinned local image. |
 | `results/` | Git-ignored run artifacts, including configuration, transcripts, metrics, deliverables, and scores. |
 | [`.agents/skills/`](.agents/skills/) | Shared coding-agent skills. Codex and Claude skill directories link here. |
@@ -28,7 +28,7 @@ and routing, tool design, and deterministic processing.
 - Keep the baseline reproducible. For each experiment, record the hypothesis
   and what changed. Hold the task set, judge identities and settings, and
   execution budgets constant unless one is the variable being tested.
-- Report task all-pass rate, criterion pass rate, wall-clock time, and
+- Report quality as checks passed out of total checks. Include wall-clock time and
   input and output tokens. When reporting estimated cost, state the model
   pricing and cache assumptions. Account for judge cost separately. Use
   `comparison_eligible` to exclude infrastructure and grading failures from

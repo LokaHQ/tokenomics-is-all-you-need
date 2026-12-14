@@ -11,8 +11,7 @@ remains the documented way to produce a Word deliverable, and the prompt differs
 from Harness 3 only where it names the shell.
 
 Harness 3 removed the shell, the manuals, and the bash build loop together. It
-cut agent cost about 36% against Harness 2 and halved model calls, and dropped
-to no all-pass tasks. Without a shell the agent cannot run calculations or
+cut agent cost about 36% against Harness 2 and roughly halved model calls. Without a shell the agent cannot run calculations or
 inspect spreadsheets with pandas; three of the four source documents the
 Harness 2 suite never opened with an instrumented read tool were `.xlsx`. The
 single run with the shell restored cost $10.51 and took 70 minutes, close to

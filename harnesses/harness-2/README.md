@@ -68,7 +68,7 @@ uv run --locked python -m evaluation.summarize \
   --output results/suites/harness-2/YOUR_SUITE_ID/summary.json
 ```
 
-Compare task all-pass rate, criterion pass rate, wall-clock time, uncached input,
+Compare checks passed, wall-clock time, uncached input,
 output, cache reads, cache writes, and agent cost. `context_tokens` includes all
 three input buckets so discounted cache reads are not mistaken for removed
 context. Expected agent cache usage is comparison-eligible in Harness 2;

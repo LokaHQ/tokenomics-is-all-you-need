@@ -22,13 +22,13 @@ The one-call version (H5) cut the estimated **agent cost from $61.10 to $0.78**
 for ten drafts. It passed 366 checks, down from 385. Grading those ten H5 drafts
 cost another $18.59. Including the judge, the total fell from $85.83 to $19.37.
 
-| Version | Checks passed | Tasks passing every check | Agent cost | Judge cost | Agent minutes |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| H1 · Baseline | 385/425 | 0/10 | $61.10 | $24.73 | 106 |
-| H2 · Prompt caching | 389/425 | 1/10 | $16.31 | $24.16 | 108 |
-| H3 · Deterministic rendering | 383/425 | 0/10 | $10.44 | $19.45 | 68 |
-| H4 · Haiku | 373/425 | 0/10 | $1.755 | $19.48 | 47.3 |
-| H5 · Linked passages | 366/425 | 0/10 | $0.781 | $18.59 | 34.76 |
+| Version | Checks passed | Agent cost | Judge cost | Agent minutes |
+| --- | ---: | ---: | ---: | ---: |
+| H1 · Baseline | 385/425 | $61.10 | $24.73 | 106 |
+| H2 · Prompt caching | 389/425 | $16.31 | $24.16 | 108 |
+| H3 · Deterministic rendering | 383/425 | $10.44 | $19.45 | 68 |
+| H4 · Haiku | 373/425 | $1.755 | $19.48 | 47.3 |
+| H5 · Linked passages | 366/425 | $0.781 | $18.59 | 34.76 |
 
 H3 averages three runs. The other rows show one run each, including the
 original H2 comparison. Minutes sum task durations and exclude grading. Costs

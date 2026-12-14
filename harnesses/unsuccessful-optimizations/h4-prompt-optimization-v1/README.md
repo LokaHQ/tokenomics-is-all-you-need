@@ -16,7 +16,7 @@ The recorded H3 and H4 renderer suites motivated the edits.
 
 | | Harness 3, Sonnet 5.5 (mean of 3) | Harness 4, Haiku 5.5 (1 suite) |
 | --- | --- | --- |
-| Criteria of 425 | 383.0 (90.1%) | 373 (87.8%) |
+| Checks passed out of 425 | 383.0 (90.1%) | 373 (87.8%) |
 | Agent cost | $10.44 | $1.75 |
 | Wall clock | 68 min | 47 min |
 | Model calls | 118 | 104 |
@@ -120,7 +120,7 @@ agent and US GPT-6.2 Sol as the judge, in `us-east-1`, with 128,000 output
 tokens per call. All six runs completed and are comparison eligible. Total
 spend was $6.55.
 
-| Run | Criteria of 35 | Agent | Judge | Model calls | Output tokens | Context tokens | Wall clock |
+| Run | Checks passed out of 35 | Agent | Judge | Model calls | Output tokens | Context tokens | Wall clock |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Control r1 | 30 | $0.0421 | $1.30 | 8 | 46,865 | 402,936 | 3.5 min |
 | Control r2 | 32 | $0.0395 | $1.22 | 8 | 43,455 | 394,416 | 3.2 min |
@@ -157,7 +157,7 @@ recorded three parse-cache hits against four misses. Only the number of
 
 ### The premise did not survive the control
 
-| On this task | Criteria of 35 |
+| On this task | Checks passed out of 35 |
 | --- | --- |
 | Sonnet 5.5, mean of three H3 suites | 31.3 |
 | Haiku 5.5, original H4 suite | 27 |
